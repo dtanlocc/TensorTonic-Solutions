@@ -1,0 +1,16 @@
+import numpy as np
+
+def sample_var_std(x: list) -> dict:
+    """
+    Returns a dictionary with variance and standard_deviation.
+    """
+    # Write code here
+    # pass
+    x = np.asarray(x, float)
+    x_mean = np.mean(x)
+    var = np.sum((x-x_mean)**2)/(x.size-1)
+    std = np.sqrt(var)
+    return {
+        "variance": float(var),
+        "standard_deviation": float(std)
+    }
